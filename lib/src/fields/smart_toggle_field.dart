@@ -65,6 +65,7 @@ class _SmartToggleFieldState extends State<SmartToggleField> {
     final provider = SmartFormProvider.of(context);
     if (provider != null) {
       if (_controller != provider.controller) {
+        _controller?.removeListener(_handleControllerChange);
         _controller = provider.controller;
         _controller!.addListener(_handleControllerChange);
         _value = _controller!.getValue(widget.name) ?? false;

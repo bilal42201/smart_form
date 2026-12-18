@@ -155,6 +155,7 @@ class _SmartTextFieldState extends State<SmartTextField> {
     final provider = SmartFormProvider.of(context);
     if (provider != null) {
       if (_controller != provider.controller) {
+        _controller?.removeListener(_handleControllerChange);
         _controller = provider.controller;
         _controller!.addListener(_handleControllerChange);
         

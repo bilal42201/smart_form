@@ -69,6 +69,7 @@ class _SmartChoiceFieldState<T extends Object>
     final provider = SmartFormProvider.of(context);
     if (provider != null) {
       if (_controller != provider.controller) {
+        _controller?.removeListener(_handleControllerChange);
         _controller = provider.controller;
         _controller!.addListener(_handleControllerChange);
         _selectedValue = _controller!.getValue(widget.name);

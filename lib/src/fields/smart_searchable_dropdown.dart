@@ -85,6 +85,7 @@ class _SmartSearchableDropdownState<T extends Object> extends State<SmartSearcha
     super.didChangeDependencies();
     final provider = SmartFormProvider.of(context);
     if (provider != null && _controller != provider.controller) {
+      _controller?.removeListener(_handleControllerChange);
       _controller = provider.controller;
       _controller!.addListener(_handleControllerChange);
       _selectedItem = _controller!.getValue(widget.name);

@@ -88,7 +88,7 @@ class SmartFormBuilder extends StatelessWidget {
           return validationRules['requiredError'] ?? 'This field is required';
         }
         if (validationRules['email'] == true) {
-          final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+          final emailRegex = RegExp(r'^[\w.+-]+@([\w-]+\.)+[\w-]{2,63}$');
           if (value != null && value.isNotEmpty && !emailRegex.hasMatch(value)) {
             return validationRules['emailError'] ?? 'Invalid email address';
           }

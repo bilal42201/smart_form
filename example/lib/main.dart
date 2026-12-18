@@ -108,11 +108,10 @@ class _MyHomePageState extends State<MyHomePage> {
       padding: const EdgeInsets.all(20),
       child: SmartForm(
         controller: _formController,
-        onSubmit: (values) {
-          debugPrint('Standard Form Submitted: $values');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Form Success: ${values['username']}')),
-          );
+        onSubmit: (_) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Form submitted')));
         },
         fields: [
           SmartField.text(
@@ -163,8 +162,7 @@ class _MyHomePageState extends State<MyHomePage> {
         controller: _jsonFormController,
         schema: _formSchema,
         spacing: 20,
-        onSubmit: (values) {
-          debugPrint('JSON Form Submitted: $values');
+        onSubmit: (_) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('JSON Form Data Saved!')),
           );

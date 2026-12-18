@@ -63,9 +63,11 @@ final List<Map<String, dynamic>> schema = [
 SmartFormBuilder(
   schema: schema,
   controller: myController,
-  onSubmit: (values) => print('Form Data: $values'),
+  onSubmit: (_) => debugPrint('Form submitted'),
 )
 ```
+
+The submission map can contain passwords and other private fields. Pass the values directly to your submission handler and keep them out of logs.
 
 ### JSON Schema Alignment Requirements
 To ensure the builder works correctly, follow these key definitions:
@@ -96,7 +98,7 @@ SmartForm(
       ],
     ),
   ],
-  onSubmit: (values) => print(values),
+  onSubmit: (_) => debugPrint('Form submitted'),
 )
 ```
 

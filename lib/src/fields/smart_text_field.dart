@@ -136,6 +136,7 @@ class SmartTextField extends StatefulWidget {
 class _SmartTextFieldState extends State<SmartTextField> {
   late TextEditingController _textController;
   Timer? _debounceTimer;
+  int _editRevision = 0;
   SmartFormController? _controller;
   String? _errorText;
   late FocusNode _focusNode;
@@ -155,6 +156,10 @@ class _SmartTextFieldState extends State<SmartTextField> {
     final provider = SmartFormProvider.of(context);
     if (provider != null) {
       if (_controller != provider.controller) {
+        _debounceTimer?.cancel();
+        _editRevision++;
+        _isAsyncValidating = false;
+        _errorText = provider.controller.getError(widget.name);
         _controller?.removeListener(_handleControllerChange);
         _controller = provider.controller;
         _controller!.addListener(_handleControllerChange);
@@ -203,23 +208,31 @@ class _SmartTextFieldState extends State<SmartTextField> {
   }
 
   void _onChanged(String value) {
-    if (_debounceTimer?.isActive ?? false) _debounceTimer!.cancel();
+    _debounceTimer?.cancel();
+    final revision = ++_editRevision;
+    if (_isAsyncValidating) setState(() => _isAsyncValidating = false);
     _debounceTimer = Timer(widget.debounce, () {
-      _updateController(value);
+      _updateController(value, revision);
       widget.onChanged?.call(value);
     });
   }
 
-  Future<void> _updateController(String value) async {
-    if (_controller != null) {
-      _controller!.setValue(widget.name, value);
-      if (widget.validator != null) {
-         setState(() => _isAsyncValidating = true);
-         final error = await widget.validator!(value);
-         if (mounted) {
-           setState(() => _isAsyncValidating = false);
-           _controller!.setError(widget.name, error);
-         }
+  Future<void> _updateController(String value, int revision) async {
+    final controller = _controller;
+    if (controller == null) return;
+    controller.setValue(widget.name, value);
+    final validate = widget.validator;
+    if (validate == null) return;
+
+    setState(() => _isAsyncValidating = true);
+    try {
+      final error = await validate(value);
+      if (mounted && revision == _editRevision) {
+        controller.setError(widget.name, error);
+      }
+    } finally {
+      if (mounted && revision == _editRevision) {
+        setState(() => _isAsyncValidating = false);
       }
     }
   }

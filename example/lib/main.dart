@@ -60,31 +60,6 @@ class _MyHomePageState extends State<MyHomePage> {
       },
     },
     {
-      'type': 'text',
-      'name': 'full_name',
-      'label': 'Full Name',
-      'hint': 'Enter your first and last name',
-      'validation': {
-        'required': true,
-        'minLength': 3,
-        'requiredError': 'Full name is strictly required',
-      },
-      'decoration': {
-        'borderRadius': 16,
-        'padding': {'vertical': 16, 'horizontal': 20},
-        'fillColor': '#F5F5F5',
-        'borderColor': '#E0E0E0',
-        'borderWidth': 1.5,
-        'prefixIcon': 'person',
-        'labelStyle': {
-          'fontSize': 14,
-          'fontWeight': 'semibold',
-          'color': '#616161',
-        },
-        'hintStyle': {'fontSize': 14, 'color': '#9E9E9E'},
-      },
-    },
-    {
       'type': 'email',
       'name': 'user_email',
       'label': 'Email Address',

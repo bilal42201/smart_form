@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:smart_form_toolkit/src/controller/smart_form_controller.dart';
 import 'package:smart_form_toolkit/src/models/field_decoration.dart';
@@ -8,8 +8,8 @@ import 'package:smart_form_toolkit/src/models/smart_style.dart';
 import 'package:smart_form_toolkit/src/smart_form.dart';
 
 /// A versatile text input widget that integrates with [SmartFormController].
-/// 
-/// It supports platform-aware styling, debounced [onChanged] events, 
+///
+/// It supports platform-aware styling, debounced [onChanged] events,
 /// asynchronous validation, and a wide array of standard text field properties.
 class SmartTextField extends StatefulWidget {
   /// The unique key for this field in the [SmartFormController].
@@ -170,14 +170,17 @@ class _SmartTextFieldState extends State<SmartTextField> {
         _controller?.removeListener(_handleControllerChange);
         _controller = provider.controller;
         if (widget.validator != null) {
-          _controller!.registerField(widget.name, validator: (value) {
-            return widget.validator!(value?.toString());
-          });
+          _controller!.registerField(
+            widget.name,
+            validator: (value) {
+              return widget.validator!(value?.toString());
+            },
+          );
         } else {
           _controller!.registerField(widget.name);
         }
         _controller!.addListener(_handleControllerChange);
-        
+
         // Initialize value from controller if exists and not using external controller
         if (widget.externalController == null) {
           final initialValue = _controller!.getValue(widget.name);
@@ -202,9 +205,9 @@ class _SmartTextFieldState extends State<SmartTextField> {
     if (_controller == null) return;
     final newValue = _controller!.getValue(widget.name)?.toString() ?? '';
     if (_textController.text != newValue) {
-        _textController.text = newValue;
+      _textController.text = newValue;
     }
-    
+
     // Update error state
     if (_errorText != _controller!.getError(widget.name)) {
       setState(() {
@@ -255,11 +258,15 @@ class _SmartTextFieldState extends State<SmartTextField> {
   @override
   Widget build(BuildContext context) {
     final provider = SmartFormProvider.of(context);
-    final effectiveStyle = widget.style ?? provider?.defaultStyle ?? SmartStyle.adaptive;
-    
+    final effectiveStyle =
+        widget.style ?? provider?.defaultStyle ?? SmartStyle.adaptive;
+
     final platform = Theme.of(context).platform;
-    final bool useCupertino = effectiveStyle == SmartStyle.cupertino || 
-        (effectiveStyle == SmartStyle.adaptive && (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS));
+    final bool useCupertino =
+        effectiveStyle == SmartStyle.cupertino ||
+        (effectiveStyle == SmartStyle.adaptive &&
+            (platform == TargetPlatform.iOS ||
+                platform == TargetPlatform.macOS));
 
     Widget buildPasswordToggle() {
       if (widget.obscureText && widget.enablePasswordToggle) {
@@ -273,7 +280,9 @@ class _SmartTextFieldState extends State<SmartTextField> {
             padding: const EdgeInsets.all(8),
             child: Icon(
               useCupertino
-                  ? (_obscureText ? CupertinoIcons.eye_slash : CupertinoIcons.eye)
+                  ? (_obscureText
+                        ? CupertinoIcons.eye_slash
+                        : CupertinoIcons.eye)
                   : (_obscureText ? Icons.visibility_off : Icons.visibility),
             ),
           ),
@@ -327,10 +336,13 @@ class _SmartTextFieldState extends State<SmartTextField> {
       field = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.label != null) 
+          if (widget.label != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 4.0),
-              child: Text(widget.label!, style: CupertinoTheme.of(context).textTheme.textStyle),
+              child: Text(
+                widget.label!,
+                style: CupertinoTheme.of(context).textTheme.textStyle,
+              ),
             ),
           SizedBox(
             height: widget.height,
@@ -353,32 +365,45 @@ class _SmartTextFieldState extends State<SmartTextField> {
               textAlign: widget.textAlign,
               style: widget.textStyle,
               textInputAction: widget.textInputAction,
-              prefix: widget.decoration?.prefix ??
-                      (widget.decoration?.prefixIcon != null
-                          ? Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
-                              child: widget.decoration!.prefixIcon,
-                            )
-                          : null),
-              suffix: widget.decoration?.suffix ??
-                      buildCupertinoSuffixWidget(passwordToggle),
+              prefix:
+                  widget.decoration?.prefix ??
+                  (widget.decoration?.prefixIcon != null
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: widget.decoration!.prefixIcon,
+                        )
+                      : null),
+              suffix:
+                  widget.decoration?.suffix ??
+                  buildCupertinoSuffixWidget(passwordToggle),
               padding: widget.decoration?.padding ?? const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: widget.decoration?.fillColor ?? CupertinoColors.white,
                 border: Border.all(
-                  color: _errorText != null ? CupertinoColors.systemRed : (widget.decoration?.borderColor ?? CupertinoColors.systemGrey4),
+                  color: _errorText != null
+                      ? CupertinoColors.systemRed
+                      : (widget.decoration?.borderColor ??
+                            CupertinoColors.systemGrey4),
                   width: widget.decoration?.borderWidth ?? 1.0,
                 ),
-                borderRadius: BorderRadius.circular(widget.decoration?.borderRadius ?? 8.0),
+                borderRadius: BorderRadius.circular(
+                  widget.decoration?.borderRadius ?? 8.0,
+                ),
                 boxShadow: widget.decoration?.shadows,
               ),
             ),
           ),
           if (_errorText != null)
-             Padding(
-               padding: const EdgeInsets.only(top: 4.0),
-               child: Text(_errorText!, style: const TextStyle(color: CupertinoColors.systemRed, fontSize: 12)),
-             ),
+            Padding(
+              padding: const EdgeInsets.only(top: 4.0),
+              child: Text(
+                _errorText!,
+                style: const TextStyle(
+                  color: CupertinoColors.systemRed,
+                  fontSize: 12,
+                ),
+              ),
+            ),
         ],
       );
     } else {
@@ -396,22 +421,26 @@ class _SmartTextFieldState extends State<SmartTextField> {
               )
             : null,
         suffix: widget.decoration?.suffix,
-        suffixIcon: widget.decoration?.suffixIcon ??
-            buildSuffixWidget(passwordToggle),
+        suffixIcon:
+            widget.decoration?.suffixIcon ?? buildSuffixWidget(passwordToggle),
         errorText: _errorText,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(widget.decoration?.borderRadius ?? 4.0),
+          borderRadius: BorderRadius.circular(
+            widget.decoration?.borderRadius ?? 4.0,
+          ),
           borderSide: BorderSide(
             color: widget.decoration?.borderColor ?? Colors.grey,
             width: widget.decoration?.borderWidth ?? 1.0,
           ),
         ),
         enabledBorder: OutlineInputBorder(
-           borderRadius: BorderRadius.circular(widget.decoration?.borderRadius ?? 4.0),
-           borderSide: BorderSide(
+          borderRadius: BorderRadius.circular(
+            widget.decoration?.borderRadius ?? 4.0,
+          ),
+          borderSide: BorderSide(
             color: widget.decoration?.borderColor ?? Colors.grey,
             width: widget.decoration?.borderWidth ?? 1.0,
-           ),
+          ),
         ),
         filled: widget.decoration?.fillColor != null,
         fillColor: widget.decoration?.fillColor,

@@ -1,5 +1,5 @@
 /// SmartForm Toolkit: An advanced, platform-aware form framework for Flutter.
-/// 
+///
 /// This library provides a unified API for creating forms that adapt
 /// to Material and Cupertino styles automatically while maintaining
 /// a centralized state via [SmartFormController].

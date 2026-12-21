@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_form_toolkit/smart_form_toolkit.dart';
 
 /// A widget that builds a [SmartForm] automatically from a JSON-like schema.
-/// 
+///
 /// **Important**: For this builder to function correctly, the [schema] provided must
 /// align exactly with the expected field definitions (keys like 'type', 'name', 'validation', etc.).
 /// Effortless form generation depends on this alignment with the package's internal mapping.
@@ -105,7 +105,8 @@ class SmartFormBuilder extends StatelessWidget {
     if (value is Map<String, dynamic>) {
       if (value.containsKey('all')) {
         return EdgeInsets.all((value['all'] as num).toDouble());
-      } else if (value.containsKey('vertical') || value.containsKey('horizontal')) {
+      } else if (value.containsKey('vertical') ||
+          value.containsKey('horizontal')) {
         return EdgeInsets.symmetric(
           vertical: (value['vertical'] as num?)?.toDouble() ?? 0,
           horizontal: (value['horizontal'] as num?)?.toDouble() ?? 0,
@@ -224,7 +225,9 @@ class SmartFormBuilder extends StatelessWidget {
       return value.map((item) {
         if (item is Map<String, dynamic>) {
           return BoxShadow(
-            color: _parseColor(item['color']) ?? Colors.black.withValues(alpha: 0.2),
+            color:
+                _parseColor(item['color']) ??
+                Colors.black.withValues(alpha: 0.2),
             blurRadius: (item['blurRadius'] as num?)?.toDouble() ?? 0,
             spreadRadius: (item['spreadRadius'] as num?)?.toDouble() ?? 0,
             offset: _parseOffset(item['offset']),
@@ -256,10 +259,7 @@ class SmartFormBuilder extends StatelessWidget {
     return Offset.zero;
   }
 
-  Widget? _parseIcon(
-    dynamic iconConfig,
-    BuildContext context,
-  ) {
+  Widget? _parseIcon(dynamic iconConfig, BuildContext context) {
     if (iconConfig == null) return null;
 
     // If it's just a string, treat it as the icon name with defaults
@@ -279,7 +279,8 @@ class SmartFormBuilder extends StatelessWidget {
       if (iconData == null) return null;
       return Icon(
         iconData,
-        color: _parseColor(iconConfig['color']) ??
+        color:
+            _parseColor(iconConfig['color']) ??
             Theme.of(context).colorScheme.onSurfaceVariant,
         size: (iconConfig['size'] as num?)?.toDouble() ?? 20,
       );
@@ -294,7 +295,8 @@ class SmartFormBuilder extends StatelessWidget {
     final String? label = def['label'];
     final String? hint = def['hint'];
     final dynamic initialValue = def['value'];
-    final bool enablePasswordToggle = def['enablePasswordToggle'] ?? (type == 'password');
+    final bool enablePasswordToggle =
+        def['enablePasswordToggle'] ?? (type == 'password');
 
     // Handle decoration from JSON
     final decorationJson = def['decoration'] as Map<String, dynamic>?;
@@ -447,7 +449,10 @@ class SmartFormBuilder extends StatelessWidget {
               label: item['label']?.toString() ?? item['value'].toString(),
             );
           }
-          return ChoiceOption<String>(value: item.toString(), label: item.toString());
+          return ChoiceOption<String>(
+            value: item.toString(),
+            label: item.toString(),
+          );
         }).toList();
 
         ChoiceLayout layout = ChoiceLayout.wrap;

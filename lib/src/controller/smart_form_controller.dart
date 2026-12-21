@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 /// A controller that manages the state of a [SmartForm].
-/// 
+///
 /// It tracks values, errors, and interaction state (dirty/touched) for each field.
 class SmartFormController extends ChangeNotifier {
   final Map<String, dynamic> _values = {};
@@ -11,7 +11,7 @@ class SmartFormController extends ChangeNotifier {
   final Map<String, bool> _touched = {};
   final Map<String, FutureOr<String?> Function(dynamic)?> _validators = {};
   final Set<String> _registeredFields = {};
-  
+
   VoidCallback? _onSubmitCallback;
 
   /// Returns an unmodifiable map of current field values.
@@ -19,7 +19,7 @@ class SmartFormController extends ChangeNotifier {
 
   /// Returns an unmodifiable map of current validation errors.
   Map<String, String?> get errors => Map.unmodifiable(_errors);
-  
+
   /// Returns `true` if all fields are valid (no errors).
   bool get isValid => _errors.values.every((e) => e == null);
 
@@ -27,9 +27,14 @@ class SmartFormController extends ChangeNotifier {
   bool get isDirty => _dirty.isNotEmpty;
 
   /// Registers a field with the controller (for tracking validators and duplicate names).
-  void registerField(String name, {FutureOr<String?> Function(dynamic)? validator}) {
+  void registerField(
+    String name, {
+    FutureOr<String?> Function(dynamic)? validator,
+  }) {
     if (_registeredFields.contains(name)) {
-      debugPrint('Warning: Duplicate field name "$name" detected in SmartForm! Overwriting existing validator!');
+      debugPrint(
+        'Warning: Duplicate field name "$name" detected in SmartForm! Overwriting existing validator!',
+      );
     } else {
       _registeredFields.add(name);
     }
@@ -63,7 +68,7 @@ class SmartFormController extends ChangeNotifier {
       notifyListeners();
     }
   }
-  
+
   /// Retrieves the current error message for a field by its [name].
   String? getError(String name) => _errors[name];
 

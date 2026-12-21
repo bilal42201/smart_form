@@ -14,7 +14,7 @@ import 'package:smart_form_toolkit/src/models/smart_style.dart';
 /// A static factory class for creating various [SmartForm] fields with a clean API.
 class SmartField {
   /// Creates a basic text input field.
-  /// 
+  ///
   /// [name] is the unique key used in [SmartFormController].
   /// [useFormField] determines if should use native `TextFormField` or `TextField`.
   static Widget text({
@@ -318,15 +318,16 @@ class SmartField {
       onChanged: onChanged,
     );
   }
-  
+
   /// Creates a completely custom field with direct access to [SmartFormController].
   static Widget custom({
     required String name,
-    required Widget Function(BuildContext context, SmartFormController controller) builder,
+    required Widget Function(
+      BuildContext context,
+      SmartFormController controller,
+    )
+    builder,
   }) {
-    return SmartCustomField(
-      name: name,
-      builder: builder,
-    );
+    return SmartCustomField(name: name, builder: builder);
   }
 }

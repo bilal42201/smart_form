@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 /// A class for customizing the visual appearance of [SmartForm] fields.
-/// 
-/// It encapsulates styling properties that are applied across both 
+///
+/// It encapsulates styling properties that are applied across both
 /// Material and Cupertino implementations.
 class FieldDecoration {
   /// The radius of the field's corners.
@@ -22,7 +22,7 @@ class FieldDecoration {
 
   /// A list of shadows to apply to the field's container.
   final List<BoxShadow>? shadows;
-  
+
   /// A widget to display at the very beginning of the field (inner).
   final Widget? prefix;
 
@@ -34,7 +34,7 @@ class FieldDecoration {
 
   /// A widget (typically an [Icon]) to display as a suffix.
   final Widget? suffixIcon;
-  
+
   /// custom styling for the field's label.
   final TextStyle? labelStyle;
 

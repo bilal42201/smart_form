@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_form_toolkit/src/controller/smart_form_controller.dart';
 import 'package:smart_form_toolkit/src/models/choice_option.dart';
 import 'package:smart_form_toolkit/src/models/smart_style.dart';
@@ -270,10 +270,7 @@ class _SmartChoiceFieldState<T extends Object>
             padding: const EdgeInsets.only(top: 4.0),
             child: Text(
               _errorText!,
-              style: const TextStyle(
-                color: Colors.red,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: Colors.red, fontSize: 12),
             ),
           ),
       ],

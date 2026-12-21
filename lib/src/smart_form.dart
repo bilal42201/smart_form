@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'controller/smart_form_controller.dart';
 import 'models/smart_style.dart';
 
@@ -25,12 +25,13 @@ class SmartFormProvider extends InheritedWidget {
 
   @override
   bool updateShouldNotify(SmartFormProvider oldWidget) {
-    return controller != oldWidget.controller || defaultStyle != oldWidget.defaultStyle;
+    return controller != oldWidget.controller ||
+        defaultStyle != oldWidget.defaultStyle;
   }
 }
 
 /// The main widget for creating smart, platform-aware forms.
-/// 
+///
 /// It coordinates state via a [SmartFormController] and provides a unified layout for [fields].
 class SmartForm extends StatefulWidget {
   /// The controller that will manage the data and validation for this form.
@@ -67,7 +68,6 @@ class SmartForm extends StatefulWidget {
 }
 
 class _SmartFormState extends State<SmartForm> {
-
   @override
   void initState() {
     super.initState();
@@ -112,13 +112,15 @@ class _SmartFormState extends State<SmartForm> {
         children: [
           ...widget.fields,
           if (widget.showDefaultSubmitButton || widget.submitButton != null)
-             Padding(
-               padding: const EdgeInsets.only(top: 20.0),
-               child: widget.submitButton ?? ElevatedButton(
-                 onPressed: _handleSystemSubmit,
-                 child: const Text('Submit'),
-               ),
-             ),
+            Padding(
+              padding: const EdgeInsets.only(top: 20.0),
+              child:
+                  widget.submitButton ??
+                  ElevatedButton(
+                    onPressed: _handleSystemSubmit,
+                    child: const Text('Submit'),
+                  ),
+            ),
         ],
       ),
     );

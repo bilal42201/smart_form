@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_form_toolkit/src/controller/smart_form_controller.dart';
 import 'package:smart_form_toolkit/src/models/smart_style.dart';
 import 'package:smart_form_toolkit/src/smart_form.dart';
@@ -8,10 +8,10 @@ import 'package:smart_form_toolkit/src/smart_form.dart';
 enum ToggleType {
   /// A standard switch/toggle.
   switchType,
-  
+
   /// A standard checkbox.
   checkbox,
-  
+
   /// A standard radio button.
   radio,
 }
@@ -102,10 +102,14 @@ class _SmartToggleFieldState extends State<SmartToggleField> {
   @override
   Widget build(BuildContext context) {
     final provider = SmartFormProvider.of(context);
-    final effectiveStyle = widget.style ?? provider?.defaultStyle ?? SmartStyle.adaptive;
+    final effectiveStyle =
+        widget.style ?? provider?.defaultStyle ?? SmartStyle.adaptive;
     final platform = Theme.of(context).platform;
-    final bool useCupertino = effectiveStyle == SmartStyle.cupertino || 
-        (effectiveStyle == SmartStyle.adaptive && (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS));
+    final bool useCupertino =
+        effectiveStyle == SmartStyle.cupertino ||
+        (effectiveStyle == SmartStyle.adaptive &&
+            (platform == TargetPlatform.iOS ||
+                platform == TargetPlatform.macOS));
 
     if (useCupertino && widget.type == ToggleType.switchType) {
       return Padding(
@@ -113,11 +117,11 @@ class _SmartToggleFieldState extends State<SmartToggleField> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(widget.label, style: CupertinoTheme.of(context).textTheme.textStyle),
-            CupertinoSwitch(
-              value: _value,
-              onChanged: _onChanged,
+            Text(
+              widget.label,
+              style: CupertinoTheme.of(context).textTheme.textStyle,
             ),
+            CupertinoSwitch(value: _value, onChanged: _onChanged),
           ],
         ),
       );
@@ -125,26 +129,34 @@ class _SmartToggleFieldState extends State<SmartToggleField> {
 
     // Material or non-adaptive fallbacks
     if (widget.type == ToggleType.checkbox) {
-       return CheckboxListTile(
-         title: Text(widget.label),
-         value: _value,
-         onChanged: (v) => _onChanged(v ?? false),
-         secondary: (widget.onIcon != null || widget.offIcon != null) 
-            ? Icon(_value ? (widget.onIcon ?? widget.offIcon) : (widget.offIcon ?? widget.onIcon)) 
+      return CheckboxListTile(
+        title: Text(widget.label),
+        value: _value,
+        onChanged: (v) => _onChanged(v ?? false),
+        secondary: (widget.onIcon != null || widget.offIcon != null)
+            ? Icon(
+                _value
+                    ? (widget.onIcon ?? widget.offIcon)
+                    : (widget.offIcon ?? widget.onIcon),
+              )
             : null,
-       );
+      );
     } else if (widget.type == ToggleType.radio) {
-        return RadioListTile<bool>(
-          title: Text(widget.label),
-          value: true,
-          // ignore: deprecated_member_use
-          groupValue: _value,
-          // ignore: deprecated_member_use
-          onChanged: (v) => _onChanged(v ?? false),
-          secondary: (widget.onIcon != null || widget.offIcon != null) 
-            ? Icon(_value ? (widget.onIcon ?? widget.offIcon) : (widget.offIcon ?? widget.onIcon)) 
+      return RadioListTile<bool>(
+        title: Text(widget.label),
+        value: true,
+        // ignore: deprecated_member_use
+        groupValue: _value,
+        // ignore: deprecated_member_use
+        onChanged: (v) => _onChanged(v ?? false),
+        secondary: (widget.onIcon != null || widget.offIcon != null)
+            ? Icon(
+                _value
+                    ? (widget.onIcon ?? widget.offIcon)
+                    : (widget.offIcon ?? widget.onIcon),
+              )
             : null,
-        );
+      );
     }
 
     // Default Switch
@@ -152,9 +164,13 @@ class _SmartToggleFieldState extends State<SmartToggleField> {
       title: Text(widget.label),
       value: _value,
       onChanged: _onChanged,
-      secondary: (widget.onIcon != null || widget.offIcon != null) 
-            ? Icon(_value ? (widget.onIcon ?? widget.offIcon) : (widget.offIcon ?? widget.onIcon)) 
-            : null,
+      secondary: (widget.onIcon != null || widget.offIcon != null)
+          ? Icon(
+              _value
+                  ? (widget.onIcon ?? widget.offIcon)
+                  : (widget.offIcon ?? widget.onIcon),
+            )
+          : null,
     );
   }
 }

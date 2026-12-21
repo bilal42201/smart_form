@@ -1,14 +1,17 @@
 name: smart_form_toolkit
 description: "An advanced, platform-aware Flutter form framework with unified state management, generic type support, and deep native parity."
-version: 0.0.2
+version: 0.0.4
 homepage: https://github.com/greelogix/smart_form
 repository: https://github.com/greelogix/smart_form.git
 issue_tracker: https://github.com/greelogix/smart_form/issues
 
 environment:
-  sdk: '>=3.10.7 <4.0.0'
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
 
 dependencies:
+  cupertino_ui: ^1.0.0
+  material_ui: ^1.0.0
   flutter:
     sdk: flutter
   cupertino_icons: '>=1.0.8 <3.0.0'
@@ -16,7 +19,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
+  flutter_lints: ^3.0.0
 
 topics:
   - form

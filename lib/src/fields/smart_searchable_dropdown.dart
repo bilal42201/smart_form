@@ -68,6 +68,7 @@ class _SmartSearchableDropdownState<T extends Object> extends State<SmartSearcha
   SmartFormController? _controller;
   T? _selectedItem;
   Timer? _debounceTimer;
+  int _searchRevision = 0;
   List<T> _results = [];
   bool _isLoading = false;
   late TextEditingController _searchController;
@@ -121,44 +122,37 @@ class _SmartSearchableDropdownState<T extends Object> extends State<SmartSearcha
   }
 
   void _onSearchChanged(String query) {
-     if (_debounceTimer?.isActive ?? false) _debounceTimer!.cancel();
-     if (query.isEmpty) {
-        setState(() {
-           _results = [];
-           _isLoading = false;
-        });
-        _removeOverlay();
-        return;
-     }
+    _debounceTimer?.cancel();
+    final revision = ++_searchRevision;
+    _removeOverlay();
+    setState(() {
+      _results = [];
+      _isLoading = false;
+    });
+    if (query.isEmpty) return;
 
-     _debounceTimer = Timer(widget.debounce, () async {
-        setState(() {
-           _isLoading = true;
-        });
-        
-        _showOverlay();
+    _debounceTimer = Timer(widget.debounce, () async {
+      setState(() => _isLoading = true);
+      _showOverlay();
 
-        try {
-          final results = await widget.search(query);
-          if (mounted) {
-            setState(() {
-              _results = results;
-              _isLoading = false;
-            });
-            _overlayEntry?.markNeedsBuild();
-          }
-        } catch (e) {
-          if (mounted) {
-            setState(() {
-               _isLoading = false;
-               _results = [];
-            });
-          }
-        }
-     });
+      List<T> results;
+      try {
+        results = await widget.search(query);
+      } catch (_) {
+        results = [];
+      }
+      if (!mounted || revision != _searchRevision) return;
+      setState(() {
+        _results = results;
+        _isLoading = false;
+      });
+      _overlayEntry?.markNeedsBuild();
+    });
   }
 
   void _selectItem(T item) {
+    _debounceTimer?.cancel();
+    _searchRevision++;
     setState(() {
       _selectedItem = item;
       if (widget.itemLabel != null) {

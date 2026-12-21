@@ -12,7 +12,7 @@ class SmartFormController extends ChangeNotifier {
   final Map<String, FutureOr<String?> Function(dynamic)?> _validators = {};
   final Set<String> _registeredFields = {};
 
-  VoidCallback? _onSubmitCallback;
+  FutureOr<void> Function()? _onSubmitCallback;
 
   /// Returns an unmodifiable map of current field values.
   Map<String, dynamic> get values => Map.unmodifiable(_values);
@@ -109,15 +109,18 @@ class SmartFormController extends ChangeNotifier {
 
   /// Manually triggers form submission via the controller.
   Future<void> submit() async {
-    await validate();
-    if (_onSubmitCallback != null) {
-      _onSubmitCallback!();
+    final submitForm = _onSubmitCallback;
+    if (submitForm == null) {
+      await validate();
+      return;
     }
+    // The attached form validates and displays any errors before submission.
+    await submitForm();
   }
 
   /// internal: Sets the callback triggered by [submit].
   @internal
-  void setOnSubmitCallback(VoidCallback? callback) {
+  void setOnSubmitCallback(FutureOr<void> Function()? callback) {
     _onSubmitCallback = callback;
   }
 }

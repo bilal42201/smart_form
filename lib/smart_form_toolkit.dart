@@ -3,7 +3,7 @@
 /// This library provides a unified API for creating forms that adapt
 /// to Material and Cupertino styles automatically while maintaining
 /// a centralized state via [SmartFormController].
-library;
+library smart_form_toolkit;
 
 export 'src/smart_form.dart';
 export 'src/controller/smart_form_controller.dart';

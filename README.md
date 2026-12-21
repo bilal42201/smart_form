@@ -19,8 +19,24 @@ Add `smart_form_toolkit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_form_toolkit: ^0.0.3
+  smart_form_toolkit: ^0.0.4
 ```
+
+### Controller lifecycle
+
+Import `package:smart_form_toolkit/smart_form_toolkit.dart`. In the examples below, create the controller once in the owning widget’s `State` so rebuilds preserve entered values. Give independent forms separate controllers, as in the [two-tab example](https://github.com/greelogix/smart_form/blob/main/example/lib/main.dart).
+
+```dart
+final _controller = SmartFormController();
+
+@override
+void dispose() {
+  _controller.dispose();
+  super.dispose();
+}
+```
+
+If a parent provides the controller, leave disposal to that parent.
 
 ## 🚀 Quick Start (JSON Builder)
 
@@ -89,8 +105,8 @@ final List<Map<String, dynamic>> schema = [
 // In your Widget build:
 SmartFormBuilder(
   schema: schema,
-  controller: myController,
-  onSubmit: (values) => print('Form Data: $values'),
+  controller: _controller,
+  onSubmit: (_) => debugPrint('Form submitted'),
 );
 ```
 

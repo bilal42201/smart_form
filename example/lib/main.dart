@@ -46,10 +46,7 @@ class _MyHomePageState extends State<MyHomePage> {
       },
       'decoration': {
         'borderRadius': 16,
-        'padding': {
-          'vertical': 16,
-          'horizontal': 20,
-        },
+        'padding': {'vertical': 16, 'horizontal': 20},
         'fillColor': '#F5F5F5',
         'borderColor': '#E0E0E0',
         'borderWidth': 1.5,
@@ -59,10 +56,7 @@ class _MyHomePageState extends State<MyHomePage> {
           'fontWeight': 'semibold',
           'color': '#616161',
         },
-        'hintStyle': {
-          'fontSize': 14,
-          'color': '#9E9E9E',
-        },
+        'hintStyle': {'fontSize': 14, 'color': '#9E9E9E'},
       },
     },
     {
@@ -77,10 +71,7 @@ class _MyHomePageState extends State<MyHomePage> {
       },
       'decoration': {
         'borderRadius': 16,
-        'padding': {
-          'vertical': 16,
-          'horizontal': 20,
-        },
+        'padding': {'vertical': 16, 'horizontal': 20},
         'fillColor': '#F5F5F5',
         'borderColor': '#E0E0E0',
         'borderWidth': 1.5,
@@ -90,10 +81,7 @@ class _MyHomePageState extends State<MyHomePage> {
           'fontWeight': 'semibold',
           'color': '#616161',
         },
-        'hintStyle': {
-          'fontSize': 14,
-          'color': '#9E9E9E',
-        },
+        'hintStyle': {'fontSize': 14, 'color': '#9E9E9E'},
       },
     },
     {
@@ -101,16 +89,10 @@ class _MyHomePageState extends State<MyHomePage> {
       'name': 'user_email',
       'label': 'Email Address',
       'hint': 'name@example.com',
-      'validation': {
-        'required': true,
-        'email': true,
-      },
+      'validation': {'required': true, 'email': true},
       'decoration': {
         'borderRadius': 16,
-        'padding': {
-          'vertical': 16,
-          'horizontal': 20,
-        },
+        'padding': {'vertical': 16, 'horizontal': 20},
         'fillColor': '#F5F5F5',
         'borderColor': '#E0E0E0',
         'borderWidth': 1.5,
@@ -126,16 +108,10 @@ class _MyHomePageState extends State<MyHomePage> {
       'label': 'Password',
       'hint': 'Choose a secure password',
       'enablePasswordToggle': true,
-      'validation': {
-        'required': true,
-        'minLength': 6,
-      },
+      'validation': {'required': true, 'minLength': 6},
       'decoration': {
         'borderRadius': 16,
-        'padding': {
-          'vertical': 16,
-          'horizontal': 20,
-        },
+        'padding': {'vertical': 16, 'horizontal': 20},
         'fillColor': '#F5F5F5',
         'borderColor': '#E0E0E0',
         'borderWidth': 1.5,
@@ -146,9 +122,7 @@ class _MyHomePageState extends State<MyHomePage> {
       'type': 'choice',
       'name': 'account_type',
       'label': 'Account Type',
-      'validation': {
-        'required': true,
-      },
+      'validation': {'required': true},
       'options': [
         {'value': 'personal', 'label': 'Personal'},
         {'value': 'business', 'label': 'Business'},
@@ -159,9 +133,7 @@ class _MyHomePageState extends State<MyHomePage> {
       'name': 'experience',
       'label': 'Years of Experience',
       'layout': 'segmented',
-      'validation': {
-        'required': true,
-      },
+      'validation': {'required': true},
       'options': [
         {'value': 'entry', 'label': '0-2 years'},
         {'value': 'mid', 'label': '3-5 years'},
@@ -178,6 +150,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
   List<Map<String, dynamic>>? _currentSchema;
   int _selectedSchemaIndex = -1;
+
+  @override
+  void dispose() {
+    _formController.dispose();
+    _jsonFormController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -272,18 +251,9 @@ class _MyHomePageState extends State<MyHomePage> {
               return null;
             },
             options: [
-              const ChoiceOption(
-                value: 'male',
-                label: 'Male',
-              ),
-              const ChoiceOption(
-                value: 'female',
-                label: 'Female',
-              ),
-              const ChoiceOption(
-                value: 'other',
-                label: 'Other',
-              ),
+              const ChoiceOption(value: 'male', label: 'Male'),
+              const ChoiceOption(value: 'female', label: 'Female'),
+              const ChoiceOption(value: 'other', label: 'Other'),
             ],
           ),
           const SizedBox(height: 40),

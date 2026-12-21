@@ -31,7 +31,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   final SmartFormController _formController = SmartFormController();
-  final SmartFormController _jsonFormController = SmartFormController();
+  int _loadId = 0;
 
   final List<Map<String, dynamic>> _formSchema1 = [
     {
@@ -129,7 +129,6 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void dispose() {
     _formController.dispose();
-    _jsonFormController.dispose();
     super.dispose();
   }
 
@@ -268,7 +267,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: ElevatedButton(
                   onPressed: () {
                     setState(() {
-                      _jsonFormController.reset();
+                      _loadId++;
                       _currentSchema = _formSchema1;
                       _selectedSchemaIndex = 0;
                     });
@@ -289,7 +288,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: ElevatedButton(
                   onPressed: () {
                     setState(() {
-                      _jsonFormController.reset();
+                      _loadId++;
                       _currentSchema = _formSchema2;
                       _selectedSchemaIndex = 1;
                     });
@@ -311,7 +310,6 @@ class _MyHomePageState extends State<MyHomePage> {
           OutlinedButton.icon(
             onPressed: () {
               setState(() {
-                _jsonFormController.reset();
                 _currentSchema = null;
                 _selectedSchemaIndex = -1;
               });
@@ -321,40 +319,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           const SizedBox(height: 32),
           if (_currentSchema != null)
-            SmartFormBuilder(
-              controller: _jsonFormController,
-              schema: _currentSchema!,
-              spacing: 20,
-              showDefaultSubmitButton: false,
-              onSubmit: (_) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Dynamic Form Data Saved!'),
-                    backgroundColor: Colors.green,
-                    duration: Duration(seconds: 3),
-                  ),
-                );
-              },
-              submitButton: ElevatedButton.icon(
-                onPressed: () async {
-                  await _jsonFormController.submit();
-                },
-                icon: const Icon(Icons.rocket_launch),
-                label: const Text('Submit Dynamic Form'),
-                style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(double.infinity, 56),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  backgroundColor: Theme.of(context).colorScheme.primary,
-                  foregroundColor: Colors.white,
-                  textStyle: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
+            _SchemaForm(key: ValueKey(_loadId), schema: _currentSchema!),
           if (_currentSchema == null)
             Container(
               padding: const EdgeInsets.all(32),
@@ -382,6 +347,61 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Each load owns its fields and validators, including repeated loads of the same schema.
+class _SchemaForm extends StatefulWidget {
+  const _SchemaForm({required super.key, required this.schema});
+
+  final List<Map<String, dynamic>> schema;
+
+  @override
+  State<_SchemaForm> createState() => _SchemaFormState();
+}
+
+class _SchemaFormState extends State<_SchemaForm> {
+  final _jsonFormController = SmartFormController();
+
+  @override
+  void dispose() {
+    _jsonFormController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SmartFormBuilder(
+      controller: _jsonFormController,
+      schema: widget.schema,
+      spacing: 20,
+      showDefaultSubmitButton: false,
+      onSubmit: (_) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Dynamic Form Data Saved!'),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      },
+      submitButton: ElevatedButton.icon(
+        onPressed: () async {
+          await _jsonFormController.submit();
+        },
+        icon: const Icon(Icons.rocket_launch),
+        label: const Text('Submit Dynamic Form'),
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size(double.infinity, 56),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Colors.white,
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }

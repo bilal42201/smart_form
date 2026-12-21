@@ -381,7 +381,7 @@ class _SchemaFormState extends State<_SchemaForm> {
       onSubmit: (_) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Dynamic Form Data Saved!'),
+            content: Text('Dynamic form submitted'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 3),
           ),

@@ -90,15 +90,15 @@ class _SmartFormState extends State<SmartForm> {
   }
 
   Future<void> _handleSystemSubmit() async {
-    final isValid = await widget.controller.validate();
+    final controller = widget.controller;
+    final isValid = await controller.validate();
+    if (!mounted || !identical(controller, widget.controller)) return;
     if (isValid) {
-      widget.onSubmit?.call(widget.controller.values);
+      widget.onSubmit?.call(controller.values);
     } else {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please fix errors before submitting')),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fix errors before submitting')),
+      );
     }
   }
 

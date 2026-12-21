@@ -19,7 +19,7 @@ Add `smart_form_toolkit` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_form_toolkit: ^0.0.4
+  smart_form_toolkit: ^0.0.5
 ```
 
 ### Controller lifecycle

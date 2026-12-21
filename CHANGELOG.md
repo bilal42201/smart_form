@@ -1,3 +1,8 @@
+## 0.0.5
+
+- Use standalone Material and Cupertino packages. Requires Flutter 3.44 or later and Dart 3.12 or later.
+- Ignore stale dropdown search results and dispose the demo controllers.
+
 ## 0.0.4
 
 - Ignore obsolete validation results and detach listeners when replacing controllers.
